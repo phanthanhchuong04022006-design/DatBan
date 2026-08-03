@@ -1,0 +1,406 @@
+/* --- CSS HOÀN CHỈNH CHO TRANG WEB NHÀ HÀNG --- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #FFF8F0;
+    color: #333333;
+    line-height: 1.6;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ===================== Header & Navbar ===================== */
+.header {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 20px rgba(139, 0, 0, 0.08);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: box-shadow 0.3s;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: #8B0000;
+    letter-spacing: 0.5px;
+}
+
+.logo img {
+    border-radius: 50%;
+    transition: transform 0.3s;
+}
+.logo:hover img {
+    transform: rotate(10deg);
+}
+
+.nav ul {
+    display: flex;
+    gap: 30px;
+}
+
+.nav ul a {
+    color: #444;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    position: relative;
+    padding-bottom: 4px;
+    transition: color 0.3s;
+}
+
+.nav ul a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #8B0000;
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+.nav ul a:hover,
+.nav ul a.active {
+    color: #8B0000;
+}
+
+.nav ul a:hover::after,
+.nav ul a.active::after {
+    width: 100%;
+}
+
+/* ===================== Hero Section ===================== */
+.hero {
+    height: 70vh;
+    background-image: url('../data/images/banner.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        160deg,
+        rgba(80, 0, 0, 0.65) 0%,
+        rgba(0, 0, 0, 0.35) 60%,
+        rgba(0, 0, 0, 0.5) 100%
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 0.9s ease both;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 54px;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    letter-spacing: 1px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    opacity: 0.92;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.3);
+}
+
+/* ===================== Button ===================== */
+.btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #8B0000 0%, #c0392b 100%);
+    color: #ffffff;
+    padding: 13px 34px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    transition: transform 0.25s, box-shadow 0.25s;
+    box-shadow: 0 4px 18px rgba(139, 0, 0, 0.35);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(139, 0, 0, 0.45);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+/* ===================== Menu Grid (trang thực đơn) ===================== */
+.menu-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 28px !important;
+}
+
+/* Card món ăn */
+#menu-container > div,
+.menu-card {
+    background: #ffffff !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+    cursor: default;
+}
+
+#menu-container > div:hover,
+.menu-card:hover {
+    transform: translateY(-6px) !important;
+    box-shadow: 0 12px 32px rgba(139, 0, 0, 0.15) !important;
+}
+
+/* Ảnh món ăn */
+#menu-container img,
+.menu-card img {
+    width: 100% !important;
+    height: 210px !important;
+    object-fit: cover !important;
+    transition: transform 0.4s ease !important;
+}
+
+#menu-container > div:hover img {
+    transform: scale(1.06) !important;
+}
+
+/* Nội dung text card */
+#menu-container .menu-content,
+#menu-container > div > div {
+    padding: 18px 20px 20px !important;
+}
+
+/* ===================== Page Header (trang thực đơn) ===================== */
+.page-header {
+    height: 42vh !important;
+    background: linear-gradient(rgba(80, 0, 0, 0.55), rgba(0,0,0,0.45)),
+                url('../data/images/banner.jpg') no-repeat center center / cover !important;
+    background-attachment: fixed !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    color: #ffffff !important;
+    position: relative !important;
+    margin-bottom: 30px !important;
+}
+
+.page-header h1 {
+    font-family: 'Playfair Display', serif !important;
+    font-size: 44px !important;
+    margin-bottom: 10px !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.4) !important;
+    animation: fadeInUp 0.8s ease both !important;
+}
+
+.page-header p {
+    font-size: 16px !important;
+    color: #f0e0d0 !important;
+    animation: fadeInUp 1s ease both !important;
+}
+
+/* ===================== Form Đặt Bàn ===================== */
+.form-wrapper {
+    border-radius: 16px !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08) !important;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="date"],
+input[type="number"],
+select {
+    border: 1.5px solid #e0d0c8 !important;
+    border-radius: 8px !important;
+    padding: 11px 14px !important;
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    outline: none;
+    background: #fffaf8;
+}
+
+input:focus,
+select:focus {
+    border-color: #8B0000 !important;
+    box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.1) !important;
+    background: #fff !important;
+}
+
+/* ===================== Admin Dashboard ===================== */
+.admin-body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    background-color: #f5f0eb;
+    color: #333;
+}
+
+.admin-sidebar {
+    width: 260px;
+    background: linear-gradient(180deg, #1a0a0a 0%, #2d1515 100%);
+    color: #fff;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding-top: 25px;
+    box-shadow: 3px 0 15px rgba(0,0,0,0.2);
+}
+
+.admin-sidebar h2 {
+    text-align: center;
+    color: #ff9800;
+    margin-bottom: 30px;
+    font-size: 20px;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 0.5px;
+    padding: 0 20px;
+}
+
+.admin-sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.admin-sidebar ul li a {
+    display: block;
+    padding: 14px 25px;
+    color: #ccc;
+    text-decoration: none;
+    transition: 0.25s;
+    font-size: 14px;
+    border-left: 3px solid transparent;
+}
+
+.admin-sidebar ul li a:hover,
+.admin-sidebar ul li a.active {
+    background-color: rgba(255,255,255,0.07);
+    color: #fff;
+    border-left: 3px solid #ff9800;
+    padding-left: 29px;
+}
+
+.admin-main {
+    margin-left: 260px;
+    flex: 1;
+    padding: 32px;
+    min-height: 100vh;
+}
+
+.admin-header h1 {
+    font-size: 22px;
+    color: #5a0000;
+    margin-bottom: 22px;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+    border-bottom: 2px solid #f0ddd8;
+    padding-bottom: 12px;
+}
+
+.admin-content {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+.admin-table th {
+    background: linear-gradient(90deg, #8B0000, #a52020);
+    color: #fff;
+    padding: 14px 16px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    font-size: 13px;
+}
+
+.admin-table th:first-child { border-radius: 8px 0 0 0; }
+.admin-table th:last-child  { border-radius: 0 8px 0 0; }
+
+.admin-table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid #f0ebe8;
+    vertical-align: middle;
+}
+
+.admin-table tbody tr {
+    transition: background 0.2s;
+}
+
+.admin-table tbody tr:hover {
+    background-color: #fff8f5;
+}

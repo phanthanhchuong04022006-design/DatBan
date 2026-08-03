@@ -1,0 +1,14 @@
+@include mobile {
+    .menu-grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .header .container {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero-content h1 {
+        font-size: 32px !important;
+    }
+}

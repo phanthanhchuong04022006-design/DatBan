@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Quản Trị - Nhà Hàng Hương Việt</title>
+    <link rel="icon" type="image/png" href="data/images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-body">
+
+    <!-- Sidebar Menu bên trái -->
+    <aside class="admin-sidebar">
+        <h2>Admin Portal</h2>
+        <ul>
+            <li><a href="admin.html" class="active">📊 Quản lý đặt bàn</a></li>
+            <li><a href="index.html">🏠 Về trang chủ</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content bên phải -->
+    <main class="admin-main">
+        <header class="admin-header">
+            <h1>Danh Sách Đơn Đặt Bàn Từ Khách Hàng</h1>
+        </header>
+
+        <section class="admin-content">
+            <div class="table-responsive">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Mã đơn</th>
+                            <th>Khách hàng</th>
+                            <th>SĐT</th>
+                            <th>Số bàn</th>
+                            <th>Ngày/Giờ</th>
+                            <th>Số khách</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-booking-list">
+                        <!-- Dữ liệu được JavaScript tự động nạp vào đây -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Gọi tệp JavaScript xử lý -->
+    <script src="js/admin.js"></script>
+</body>
+</html>

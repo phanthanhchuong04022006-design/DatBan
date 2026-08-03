@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt bàn - Nhà hàng Hương Việt</title>
+    <link rel="icon" type="image/png" href="data/images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="data/images/logo.png" alt="Logo" width="40">
+                <span>Hương Việt</span>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Trang chủ</a></li>
+                    <li><a href="menu.html">Thực đơn</a></li>
+                    <li><a href="booking.html" class="active">Đặt bàn</a></li>
+                    <li><a href="admin.html">Quản lý</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding: 40px 0;">
+        <div class="form-wrapper" style="max-width: 600px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+            <h2 style="color: #8B0000; margin-bottom: 20px; text-align: center;">Đặt Bàn Trực Tuyến</h2>
+            <form id="booking-form">
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 600;">Họ và tên</label>
+                    <input type="text" id="customerName" required placeholder="Nguyễn Văn A" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 600;">Số điện thoại</label>
+                    <input type="tel" id="phone" required placeholder="0901234567" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+                <div style="display: flex; gap: 15px; margin-bottom: 15px;">
+                    <div style="flex: 1;">
+                        <label style="display: block; margin-bottom: 5px; font-weight: 600;">Ngày đặt</label>
+                        <input type="date" id="date" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    <div style="flex: 1;">
+                        <label style="display: block; margin-bottom: 5px; font-weight: 600;">Giờ đặt</label>
+                        <select id="time" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                            <option value="11:00">11:00</option>
+                            <option value="12:00">12:00</option>
+                            <option value="18:00">18:00</option>
+                            <option value="19:00">19:00</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 600;">Số lượng khách</label>
+                    <input type="number" id="guests" min="1" max="20" value="2" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+                <button type="submit" class="btn" style="width: 100%; padding: 12px; background: #8B0000; color: #fff; border: none; border-radius: 4px; font-weight: bold; cursor: pointer;">Xác nhận đặt bàn</button>
+            </form>
+        </div>
+    </main>
+
+    <script src="js/booking.js"></script>
+</body>
+<footer>
+    <footer style="background-color: #1a1a1a; color: #fff; padding: 40px 0; margin-top: 40px;">
+    <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; max-width: 1200px; margin: auto; padding: 0 20px;">
+        <div style="flex: 1; min-width: 250px; margin-bottom: 20px;">
+            <h3 style="color: #ff9800; margin-bottom: 15px;">Nhà Hàng Hương Việt</h3>
+            <p style="color: #ccc; line-height: 1.6;">Tinh hoa ẩm thực truyền thống trong không gian ấm cúng và sang trọng.</p>
+        </div>
+        <div style="flex: 1; min-width: 250px; margin-bottom: 20px;">
+            <h4 style="margin-bottom: 15px; color: #fff;">Thông Tin Liên Hệ</h4>
+            <p style="color: #ccc; margin-bottom: 8px;">📍 <strong>Địa chỉ:</strong> 123 Nguyễn Huệ, Quận 1, TP.HCM</p>
+            <p style="color: #ccc; margin-bottom: 8px;">📞 <strong>Điện thoại:</strong> 0901 234 567</p>
+            <p style="color: #ccc; margin-bottom: 8px;">✉️ <strong>Email:</strong> contact@huongviet.vn</p>
+        </div>
+        <div style="flex: 1; min-width: 250px; margin-bottom: 20px;">
+            <h4 style="margin-bottom: 15px; color: #fff;">Bản Đồ Chỉ Đường</h4>
+            <a href="https://maps.google.com" target="_blank" style="color: #ff9800; text-decoration: none;">Xem vị trí trên Google Maps ↗</a>
+        </div>
+    </div>
+</footer>
+</footer>
+</html>

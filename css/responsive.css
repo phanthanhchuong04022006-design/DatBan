@@ -1,0 +1,67 @@
+/* --- CSS RESPONSIVE CHO THIẾT BỊ DI ĐỘNG & TABLET --- */
+
+@media (max-width: 992px) {
+    .container {
+        width: 95%;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Header & Navigation */
+    .header .container {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* Hero Section */
+    .hero {
+        height: 60vh;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    /* Grid layout cho Menu hoặc các khối danh sách */
+    .menu-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Form đặt bàn */
+    .form-wrapper {
+        padding: 20px;
+        margin: 0 15px;
+    }
+
+    /* Bảng quản trị Admin */
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 26px;
+    }
+
+    .nav ul {
+        gap: 10px;
+    }
+
+    .nav ul a {
+        font-size: 14px;
+    }
+}

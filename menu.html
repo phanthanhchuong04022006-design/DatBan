@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thực đơn - Nhà hàng Hương Việt</title>
+    <link rel="icon" type="image/png" href="data/images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <div class="logo">
+</div>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="data/images/logo.png" alt="Logo" width="40">
+                <span>Hương Việt</span>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Trang chủ</a></li>
+                    <li><a href="menu.html" class="active">Thực đơn</a></li>
+                    <li><a href="booking.html">Đặt bàn</a></li>
+                    <li><a href="admin.html">Quản lý</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+   <main>
+        <!-- Khung Banner hình nền trang thực đơn -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Thực Đơn Nhà Hàng</h1>
+                <p>Khám phá hương vị truyền thống đậm đà bản sắc Việt</p>
+            </div>
+        </section>
+
+        <!-- Danh sách món ăn -->
+        <div class="container" style="padding: 40px 0;">
+            <div id="menu-container" class="menu-grid">
+                <!-- Dữ liệu được nạp tự động từ menu.json qua js/menu.js -->
+            </div>
+        </div>
+    </main>
+
+    <script src="js/menu.js"></script>
+</body>
+<footer>
+    <footer style="background-color: #1a1a1a; color: #fff; padding: 40px 0; margin-top: 40px;">
+    <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; max-width: 1200px; margin: auto; padding: 0 20px;">
+        <div style="flex: 1; min-width: 250px; margin-bottom: 20px;">
+            <h3 style="color: #ff9800; margin-bottom: 15px;">Nhà Hàng Hương Việt</h3>
+            <p style="color: #ccc; line-height: 1.6;">Tinh hoa ẩm thực truyền thống trong không gian ấm cúng và sang trọng.</p>
+        </div>
+        <div style="flex: 1; min-width: 250px; margin-bottom: 20px;">
+            <h4 style="margin-bottom: 15px; color: #fff;">Thông Tin Liên Hệ</h4>
+            <p style="color: #ccc; margin-bottom: 8px;">📍 <strong>Địa chỉ:</strong> 123 Nguyễn Huệ, Quận 1, TP.HCM</p>
+            <p style="color: #ccc; margin-bottom: 8px;">📞 <strong>Điện thoại:</strong> 0901 234 567</p>
+            <p style="color: #ccc; margin-bottom: 8px;">✉️ <strong>Email:</strong> contact@huongviet.vn</p>
+        </div>
+        <div style="flex: 1; min-width: 250px; margin-bottom: 20px;">
+            <h4 style="margin-bottom: 15px; color: #fff;">Bản Đồ Chỉ Đường</h4>
+            <a href="https://maps.google.com" target="_blank" style="color: #ff9800; text-decoration: none;">Xem vị trí trên Google Maps ↗</a>
+        </div>
+    </div>
+</footer>
+</footer>
+</html>

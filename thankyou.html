@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cảm ơn đặt bàn - Nhà hàng Hương Việt</title>
+    <link rel="icon" type="image/png" href="data/images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="data/images/logo.png" alt="Logo" width="40">
+                <span>Hương Việt</span>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="index.html">Trang chủ</a></li>
+                    <li><a href="menu.html">Thực đơn</a></li>
+                    <li><a href="booking.html">Đặt bàn</a></li>
+                    <li><a href="admin.html">Quản lý</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding: 60px 0; text-align: center;">
+        <div class="form-wrapper" style="max-width: 600px; margin: 0 auto; padding: 40px; background: #fff; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+            <h2 style="color: #8B0000; margin-bottom: 15px;">🎉 Đặt Bàn Thành Công!</h2>
+            <p style="font-size: 16px; color: #666; margin-bottom: 25px;">Cảm ơn bạn đã tin tưởng và lựa chọn nhà hàng **Hương Việt**. Chúng tôi đã tiếp nhận thông tin và sẽ liên hệ xác nhận đơn đặt bàn trong thời gian sớm nhất.</p>
+            
+            <!-- Khung hiển thị thông tin đơn vừa đặt -->
+            <div id="booking-details" style="background: #FFF8F0; padding: 20px; border-radius: 8px; margin-bottom: 25px; text-align: left; border-left: 4px solid #8B0000;">
+                <p style="color: #666;">Đang tải thông tin đơn đặt bàn...</p>
+            </div>
+
+            <div>
+                <a href="index.html" class="btn" style="text-decoration: none; display: inline-block;">Quay về trang chủ</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                let bookings = JSON.parse(localStorage.getItem('restaurant_bookings')) || [];
+                const detailsDiv = document.getElementById('booking-details');
+                
+                if (bookings.length > 0 && detailsDiv) {
+                    const latest = bookings[bookings.length - 1];
+                    detailsDiv.innerHTML = `
+                        <p style="margin-bottom: 8px;"><strong>Mã đơn hàng:</strong> <span style="color: #8B0000;">#${latest.id}</span></p>
+                        <p style="margin-bottom: 8px;"><strong>Họ và tên:</strong> ${latest.customerName}</p>
+                        <p style="margin-bottom: 8px;"><strong>Số điện thoại:</strong> ${latest.phone}</p>
+                        <p style="margin-bottom: 8px;"><strong>Thời gian:</strong> ${latest.time} - ${latest.date}</p>
+                        <p style="margin-bottom: 8px;"><strong>Số lượng khách:</strong> ${latest.guests} khách</p>
+                        <p style="margin-bottom: 0;"><strong>Trạng thái:</strong> <span style="background: #fff8e1; color: #f57f17; padding: 2px 6px; border-radius: 4px; font-weight: bold; font-size: 12px;">${latest.status}</span></p>
+                    `;
+                } else if (detailsDiv) {
+                    detailsDiv.innerHTML = `<p style="color: #666;">Không tìm thấy thông tin đơn đặt bàn gần đây.</p>`;
+                }
+            } catch (err) {
+                console.error("Lỗi đọc dữ liệu:", err);
+            }
+        });
+    </script>
+</body>
+<footer>
+    <footer style="background-color: #1a1a1a; color: #fff; padding: 40px 0; margin-top: 40px;">
+    <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; max-width: 1200px; margin: auto; padding: 0 20px;">
+        <div style="flex: 1; min-width: 250px; margin-bottom: 20px;">
+            <h3 style="color: #ff9800; margin-bottom: 15px;">Nhà Hàng Hương Việt</h3>
+            <p style="color: #ccc; line-height: 1.6;">Tinh hoa ẩm thực truyền thống trong không gian ấm cúng và sang trọng.</p>
+        </div>
+        <div style="flex: 1; min-width: 250px; margin-bottom: 20px;">
+            <h4 style="margin-bottom: 15px; color: #fff;">Thông Tin Liên Hệ</h4>
+            <p style="color: #ccc; margin-bottom: 8px;">📍 <strong>Địa chỉ:</strong> 123 Nguyễn Huệ, Quận 1, TP.HCM</p>
+            <p style="color: #ccc; margin-bottom: 8px;">📞 <strong>Điện thoại:</strong> 0901 234 567</p>
+            <p style="color: #ccc; margin-bottom: 8px;">✉️ <strong>Email:</strong> contact@huongviet.vn</p>
+        </div>
+        <div style="flex: 1; min-width: 250px; margin-bottom: 20px;">
+            <h4 style="margin-bottom: 15px; color: #fff;">Bản Đồ Chỉ Đường</h4>
+            <a href="https://maps.google.com" target="_blank" style="color: #ff9800; text-decoration: none;">Xem vị trí trên Google Maps ↗</a>
+        </div>
+    </div>
+</footer>
+</footer>
+</html>

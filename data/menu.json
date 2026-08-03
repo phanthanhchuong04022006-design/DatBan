@@ -1,0 +1,23 @@
+[
+    {
+        "id": 1,
+        "name": "Phở Bò Truyền Thống",
+        "price": 65000,
+        "image": "data/images/dishes/pho.jpg",
+        "description": "Nước dùng thanh ngọt, thịt bò mềm thơm đậm đà."
+    },
+    {
+        "id": 2,
+        "name": "Cơm Tấm Sườn Bì Chả",
+        "price": 55000,
+        "image": "data/images/dishes/comtam.jpg",
+        "description": "Sườn nướng than hoa thơm phức cùng bì chả truyền thống."
+    },
+    {
+        "id": 3,
+        "name": "Lẩu Thái Hải Sản",
+        "price": 250000,
+        "image": "data/images/dishes/lauthai.jpg",
+        "description": "Hương vị chua cay chuẩn vị Thái kèm hải sản tươi sống."
+    }
+]

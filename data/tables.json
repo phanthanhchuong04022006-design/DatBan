@@ -1,0 +1,8 @@
+[
+    { "id": 1, "name": "Bàn 01 (2 người)", "capacity": 2, "status": "Trống" },
+    { "id": 2, "name": "Bàn 02 (2 người)", "capacity": 2, "status": "Trống" },
+    { "id": 3, "name": "Bàn 03 (4 người)", "capacity": 4, "status": "Đang đặt" },
+    { "id": 4, "name": "Bàn 04 (4 người)", "capacity": 4, "status": "Trống" },
+    { "id": 5, "name": "Bàn 05 (6 người)", "capacity": 6, "status": "Trống" },
+    { "id": 6, "name": "Bàn 06 (VIP - 10 người)", "capacity": 10, "status": "Trống" }
+]

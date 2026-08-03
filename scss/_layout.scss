@@ -1,0 +1,42 @@
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header {
+    background: $white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    .container {
+        @include flex-between;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: bold;
+        font-size: 20px;
+        color: $primary-color;
+    }
+
+    .nav ul {
+        display: flex;
+        gap: 20px;
+
+        a {
+            color: $text-color;
+            font-weight: 600;
+            transition: color 0.3s;
+
+            &:hover, &.active {
+                color: $primary-color;
+            }
+        }
+    }
+}
